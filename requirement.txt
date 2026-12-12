@@ -1,7 +1,7 @@
-tensorflow
-pandas
-numpy
-scikit-learn
 tensorboard
-matplotlib
 streamlit
+tensorflow==2.22.0
+numpy
+pandas
+scikit-learn
+joblib
