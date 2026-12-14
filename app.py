@@ -40,11 +40,11 @@ is_active = st.selectbox("Is Active Member?", [1, 0])
 salary = st.number_input("Estimated Salary", min_value=0.0, value=120000.0)
 
 
+
 # Prepare input data
 
 input_data = pd.DataFrame({
     'CreditScore': [credit_score],
-    'Geography': [onehot_encoder.transform([[geography]])[0]],
     'Gender': [label_encoder_gender.transform([gender])[0]],
     'Age': [age],
     'Tenure': [tenure],
@@ -54,6 +54,25 @@ input_data = pd.DataFrame({
     'IsActiveMember': [is_active],
     'EstimatedSalary': [salary]
 })
+
+# Encode Geography into three columns
+
+geo_encoded = onehot_encoder.transform(
+    pd.DataFrame({'Geography': [geography]})
+).toarray()
+
+geo_encoded_df = pd.DataFrame(
+    geo_encoded,
+    columns=onehot_encoder.get_feature_names_out(['Geography'])
+)
+
+# Combine all columns
+
+input_data = pd.concat(
+    [input_data, geo_encoded_df],
+    axis=1
+)
+
 
 # scale the input data
 
